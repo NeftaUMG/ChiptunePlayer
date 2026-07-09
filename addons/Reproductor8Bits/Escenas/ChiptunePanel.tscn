@@ -1,0 +1,58 @@
+[gd_scene load_steps=2 format=3 uid="uid://bk5cjnaqj2hx7"]
+
+[ext_resource type="Script" path="res://addons/Reproductor8Bits/Scripts/chiptune_panel.gd" id="1_ax6yl"]
+
+[node name="ChiptunePanel" type="Control"]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ax6yl")
+
+[node name="ReproductorPreview" type="AudioStreamPlayer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="BtnRecargar" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "🔃Recargar partituras"
+
+[node name="BtnCatalogo" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "📋Lista de Tracks"
+
+[node name="BtnPlay" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "▶ Reproducir"
+
+[node name="BtnStop" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "⏹ Detener"
+
+[node name="BtnNuevo" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "➕Nuevo"
+
+[node name="BtnEditarPartitura" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "✏️Editar Partitura"
+
+[node name="BtnDonar" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "❤️Donate"
+
+[node name="ItemList" type="ItemList" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
