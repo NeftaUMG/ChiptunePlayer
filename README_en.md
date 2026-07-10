@@ -34,7 +34,7 @@ ChiptuneCore.play_sound(ChiptuneTracks.MyNewSong)
 ChiptuneCore.stop()
 
 ## 🤝 Credits & Acknowledgments
-This chiptune synthesis plugin was developed with the spirit of open source in mind. While any music you create with this engine is entirely yours and may be used however you wish, **it is highly recommended that you credit KxStudios in your game's credits.**
+This chiptune synthesis plugin was developed with the spirit of open source in mind. While any music you create with this engine is entirely yours and may be used however you wish, **it is highly recommended that you credit Kx Studios in your game's credits.**
 Their contributions to the open-source audio ecosystem, along with tools such as Furnace, have been a tremendous source of technical inspiration for this project.
 
 ## 💖 Support
