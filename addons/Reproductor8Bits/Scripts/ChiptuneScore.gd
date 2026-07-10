@@ -38,7 +38,7 @@ func _get_property_list() -> Array[Dictionary]:
 			file.close()
 
 			var regex = RegEx.new()
-			regex.compile('const\\s+\\w+\\s*=\\s*["\']([^"\']+)["\']')
+			regex.compile('const\\s+\\w+\\s*(?::\\s*\\w+)?\\s*=\\s*["\']([^"\']+)["\']')
 			var resultados = regex.search_all(texto)
 
 			if resultados.size() > 0:
