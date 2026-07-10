@@ -34,7 +34,7 @@ ChiptuneCore.play_sound(ChiptuneTracks.MyNewSong)
 ChiptuneCore.stop()
 
 ## 🤝 Credits & Acknowledgments
-This chiptune synthesis plugin was developed with the spirit of open source in mind. While any music you create with this engine is entirely yours and may be used however you wish, **it is highly recommended that you credit KxStudios in your game's credits.**
+This chiptune synthesis plugin was developed with the spirit of open source in mind. While any music you create with this engine is entirely yours and may be used however you wish, **it is highly recommended that you credit Kx Studios in your game's credits.**
 Their contributions to the open-source audio ecosystem, along with tools such as Furnace, have been a tremendous source of technical inspiration for this project.
 
 ## 💖 Support
@@ -80,7 +80,7 @@ ChiptuneCore.play_sound(ChiptuneTracks.MiNuevaCancion)
 ChiptuneCore.stop()
 
 ## 🤝 Créditos y Reconocimientos
-Este plugin de síntesis chiptune fue desarrollado siguiendo la filosofía de código abierto. Si decides utilizar este motor en tus proyectos, aunque la música que crees con él es enteramente tuya y puedes usarla como desees, **se recomienda encarecidamente incluir créditos a [KxStudios]** en los créditos de tu juego. 
+Este plugin de síntesis chiptune fue desarrollado siguiendo la filosofía de código abierto. Si decides utilizar este motor en tus proyectos, aunque la música que crees con él es enteramente tuya y puedes usarla como desees, **se recomienda encarecidamente incluir créditos a Kx Studios** en los créditos de tu juego. 
 
 Su trabajo en el ecosistema de audio de código abierto y herramientas como Furnace ha sido una fuente inmensa de inspiración técnica para este proyecto.
 
