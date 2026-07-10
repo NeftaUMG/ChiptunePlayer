@@ -67,12 +67,45 @@ func _ready() -> void:
 	pulse2.duty_cycle = pulse2_duty
 	
 	time_per_step = float(ticks_per_row) / base_fps
-
+	
+	# Solo queremos auto-cargar las pistas si estamos corriendo el juego real
+	# (Evitamos que se ejecute en el editor si le pusiste @tool)
+	if not Engine.is_editor_hint():
+		_auto_cargar_catalogo()
+		
 	# AÑADE ESTO PARA FORZAR EL SONIDO SI NO PUEDES ESCUCHAR EL SONIDO, ESTO SIRVE PARA SABER SI ESTÁ TODO CORRECTAMENTE CONFIGURADO:
 	'''
 	print("Forzando nota La (440Hz) en Pulse 1")
 	pulse1.play_note(440.0, 0.5)
 	'''
+
+func _auto_cargar_catalogo() -> void:
+	# Ajusta esta ruta a donde sea que tu panel esté guardando los .tres
+	var ruta_partituras = ChiptuneConfig.PARTITURAS_PATH
+	
+	var dir = DirAccess.open(ruta_partituras)
+	if dir:
+		dir.list_dir_begin()
+		var nombre_archivo = dir.get_next()
+		
+		while nombre_archivo != "":
+			# Ignoramos carpetas y aseguramos que sean archivos .tres
+			if not dir.current_is_dir() and nombre_archivo.ends_with(".tres"):
+				var ruta_completa = ruta_partituras + nombre_archivo
+				var score = load(ruta_completa)
+				
+				# Registramos el recurso en la memoria del ChiptunePlayer
+				if score:
+					register_score(score)
+					print("🎵 Track cargado en runtime: ", nombre_archivo)
+					
+			nombre_archivo = dir.get_next()
+			
+		# Una vez registrados todos, generamos los buffers/buses necesarios
+		generar_sonidos()
+		print("✅ Autoload ChiptuneCore listo con ", sound_library.size(), " tracks.")
+	else:
+		push_error("❌ ChiptuneCore: No se pudo abrir la carpeta de partituras en ", ruta_partituras)
 
 func register_score(score: ChiptuneScore) -> void:
 	register_sound(score.track_id, score.partitura, score.bus_destino, score.tipo_pista, score.es_loop, score.ticks, score.fps, score.octava, score.decays)

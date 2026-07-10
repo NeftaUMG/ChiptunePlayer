@@ -17,9 +17,9 @@ static func asegurar_catalogo() -> void:
 # Catálogo generado automáticamente por ChiptunePlayer.
 # Añade tus propias constantes aquí para que aparezcan en el Inspector de las partituras.
 
-const Track_Ejemplo: String = "SFX_ejemplo"
-const Track_Menu: String = "BGM_musica_menu"
-const Track_Salto: String = "SFX_salto"
+const Track_Ejemplo = "SFX_ejemplo"
+const Track_Menu = "BGM_musica_menu"
+const Track_Salto = "SFX_salto"
 """
 			archivo.store_string(plantilla)
 			archivo.close()
