@@ -43,11 +43,15 @@ text = "⏹ Detener"
 
 [node name="BtnNuevo" type="Button" parent="VBoxContainer/HBoxContainer"]
 layout_mode = 2
-text = "➕Nuevo"
+text = "➕Nuevo Track"
 
 [node name="BtnEditarPartitura" type="Button" parent="VBoxContainer/HBoxContainer"]
 layout_mode = 2
-text = "✏️Editar Partitura"
+text = "✏️Editar Track"
+
+[node name="BtnBorrarPartitura" type="Button" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "🗑️ Borrar Track"
 
 [node name="BtnDonar" type="Button" parent="VBoxContainer/HBoxContainer"]
 layout_mode = 2

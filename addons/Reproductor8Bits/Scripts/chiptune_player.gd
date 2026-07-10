@@ -24,7 +24,6 @@ var step_timer: float = 0.0
 var time_per_step: float = 0.0
 var is_playing: bool = false
 
-# --- NUEVAS VARIABLES PARA EL DICCIONARIO ---
 # Estructura: { "nombre_sonido": { "pattern": Array, "loop": bool } }
 var sound_library: Dictionary = {}
 var reproductores_nativos: Dictionary = {}
@@ -108,7 +107,7 @@ func register_sound(
 			"fps": fps,
 			"octave": octave,
 			"decays": decays,
-			"md5": md5_hash, # <--- Guardamos la huella digital aquí
+			"md5": md5_hash, # <--- Guardamos la huella digital para validar cambios en la partitura
 			"bus": bus_name, # <--- Guardamos el bus deseado
 			"type": track_type # <--- GUARDAMOS EL TIPO INDEPENDIENTEMENTE DEL BUS
 		}
@@ -116,7 +115,7 @@ func register_sound(
 	else:
 		push_error("No se pudo registrar la pista: " + track_id)
 
-#--- NUEVO: CREADOR DE BUSES CON FILTRO RETRO ---
+#--- CREADOR DE BUSES CON FILTRO RETRO ---
 func get_or_create_chiptune_bus(target_bus: String) -> String:
 	# Crea un sub-bus dinámico (ej. "Chip_SFX") para mantener el filtro retro
 	var chiptune_bus = "Chip" + target_bus
@@ -128,11 +127,14 @@ func get_or_create_chiptune_bus(target_bus: String) -> String:
 		AudioServer.set_bus_name(bus_index, chiptune_bus)
 		AudioServer.set_bus_send(bus_index, target_bus)
 		
+		#Se mantiene todos los audios de manera exacta a todos los tipos de Track hasta definir una nueva forma de hacer estos cambios
+		'''
 		# Solo filtramos los SFX, la música debe conservar sus bajos limpios
-		if target_bus != "Musica": 
+		if ((target_bus != "Musica") || (target_bus != "Music")):
 			var filtro = AudioEffectHighPassFilter.new()
 			filtro.cutoff_hz = 600.0 
 			AudioServer.add_bus_effect(bus_index, filtro)
+		'''
 
 	return chiptune_bus
 
@@ -463,10 +465,10 @@ func _apply_channel_data(channel: Synth, data: Dictionary) -> void:
 			channel.play_note(freq)
 
 # --- SISTEMA DE PARSEO DEL TEXTO ---
-
 func _parse_furnace_text(raw_text: String) -> Array:
 	var rows = []
 	# OJO AQUÍ: Ya no usamos FileAccess. Separamos el String directo en líneas.
+	# Inicialmente se usaba un FileAccess para leer los tracks en .txt, ahora se guarda el track en un .tres
 	var lines = raw_text.split("\n", false)
 
 	for line in lines:
@@ -512,10 +514,23 @@ func _parse_cell(cell_text: String) -> Dictionary:
 
 func _note_to_frequency(note_str: String) -> float:
 	# Extrae el formato "C-3", "D#4"
+	'''
+	Explicación básica de partituras:
+		C: DO
+		D: RE
+		E: MI
+		F: FA
+		G: SOL
+		A: LA
+		B: SI
+		#: Sostenido
+		-: Bemol
+		1, 2, 3, 4, etc... Octava en la que se encuentra la nota
+	'''
 	var notes = ["C-", "C#", "D-", "D#", "E-", "F-", "F#", "G-", "G#", "A-", "A#", "B-"]
 	var pitch_class = note_str.substr(0, 2)
 	
-	# AQUÍ ESTÁ LA CORRECCIÓN: Sumamos el offset a la octava leída del texto
+	# Sumamos el offset a la octava leída del texto
 	var octave = note_str.substr(2, 1).to_int() + octave_offset 
 	
 	var note_index = notes.find(pitch_class)

@@ -33,7 +33,7 @@ func _ready() -> void:
 		
 		# 3. Crear el efecto de "estática delgada" (HighPassFilter)
 		var filtro_alto = AudioEffectHighPassFilter.new()
-		# Ajusta este valor en Hz a tu gusto (400.0 a 1000.0 suele dar ese tono retro)
+		# Ajustar este valor en Hz al gusto (400.0 a 1000.0 suele dar ese tono retro), actualmente 600 como una forma personal de crear la propia firma digital de la creación del plugin
 		filtro_alto.cutoff_hz = 600.0 
 		
 		# 4. Añadir el filtro al bus creado

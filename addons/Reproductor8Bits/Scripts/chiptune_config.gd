@@ -2,10 +2,10 @@
 class_name ChiptuneConfig
 extends RefCounted
 
-# --- ÚNICA FUENTE DE LA VERDAD ---
-# Cambia esta ruta aquí y se actualizará en todo el plugin.
+# Cambiar esta rutas aquí y variables fijas y se actualizará en todo el plugin.
 const CATALOG_PATH: String = "res://ChiptuneTracks.gd"
 const PARTITURAS_PATH: String = "res://Partituras/"
+const Donacion_PayPal: String = "https://www.paypal.com/donate/?hosted_button_id=RCPSRAX4R5EVJ"
 
 # Función global para garantizar que el archivo exista
 static func asegurar_catalogo() -> void:
@@ -17,9 +17,9 @@ static func asegurar_catalogo() -> void:
 # Catálogo generado automáticamente por ChiptunePlayer.
 # Añade tus propias constantes aquí para que aparezcan en el Inspector de las partituras.
 
-const Ejemplo: String = "track_ejemplo"
-const Menu: String = "musica_menu"
-const Salto: String = "sfx_salto"
+const Track_Ejemplo: String = "SFX_ejemplo"
+const Track_Menu: String = "BGM_musica_menu"
+const Track_Salto: String = "SFX_salto"
 """
 			archivo.store_string(plantilla)
 			archivo.close()

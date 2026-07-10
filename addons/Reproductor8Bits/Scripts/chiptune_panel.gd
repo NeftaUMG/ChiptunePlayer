@@ -1,61 +1,54 @@
 @tool
 extends Control
 
-# Referencias a tus nodos de UI (Asegúrate de que los nombres coincidan en tu escena)
-@onready var lista_partituras: ItemList = $VBoxContainer/ItemList # O el nodo que estés usando
+@onready var lista_partituras: ItemList = $VBoxContainer/ItemList
 @onready var btn_recargar: Button = $VBoxContainer/HBoxContainer/BtnRecargar # Un botón opcional para refrescar la lista
 @onready var btn_catalogo: Button = $VBoxContainer/HBoxContainer/BtnCatalogo
 @onready var btn_play: Button = $VBoxContainer/HBoxContainer/BtnPlay
 @onready var btn_stop: Button = $VBoxContainer/HBoxContainer/BtnStop
 @onready var btn_nuevo: Button = $VBoxContainer/HBoxContainer/BtnNuevo
 @onready var btn_editar: Button = $VBoxContainer/HBoxContainer/BtnEditarPartitura
+@onready var btn_eliminar: Button = $VBoxContainer/HBoxContainer/BtnBorrarPartitura
 @onready var btn_donar: Button = $VBoxContainer/HBoxContainer/BtnDonar
 @onready var reproductor_preview: AudioStreamPlayer = $ReproductorPreview
 
-var urldonacion = "https://www.paypal.com/donate/?hosted_button_id=RCPSRAX4R5EVJ"
+var urldonacion = ChiptuneConfig.Donacion_PayPal
 
 # La carpeta donde el usuario guardará sus archivos .tres
 @export var ruta_partituras: String = ChiptuneConfig.PARTITURAS_PATH
 
-# Referencia al plugin principal para acceder a la interfaz (Solución definitiva para Godot 4.0)
+# Referencia al plugin principal para acceder a la interfaz (Solución definitiva para Godot 4.0 que genera conflictos al intentar usar EditorPlugin)
 var editor_plugin_ref: EditorPlugin
 
 # Instancia temporal para usar las matemáticas de horneado (sin agregarlo a la escena)
 var motor_temporal: Node
 
-# Called when the node enters the scene tree for the first time.
+# Llamado cuando los nodos entran al árbol de escenas por primera vez
 func _ready():
-	# 1. Cargamos el script del motor solo para usar sus fórmulas matemáticas
+	# 1. Cargamos el script del motor solo para usar sus fórmulas matemáticas, de esta manera el motor del reproductor de Chiptune Player se reutiliza y el audio que se escucha en ese momento es como se escuchará en el juego al ejecutarse
 	var ScriptMotor = preload("res://addons/Reproductor8Bits/Scripts/chiptune_player.gd")
 	motor_temporal = ScriptMotor.new()
 	
-	# 2. Conectamos todos los botones de forma segura
 	if btn_recargar and not btn_recargar.pressed.is_connected(actualizar_lista):
 		btn_recargar.pressed.connect(actualizar_lista)
-
 	if btn_catalogo and not btn_catalogo.pressed.is_connected(_on_editar_catalogo_pressed):
 		btn_catalogo.pressed.connect(_on_editar_catalogo_pressed)
-
 	if btn_play and not btn_play.pressed.is_connected(_on_play_pressed):
 		btn_play.pressed.connect(_on_play_pressed)
-		
 	if btn_stop and not btn_stop.pressed.is_connected(_on_stop_pressed):
 		btn_stop.pressed.connect(_on_stop_pressed)
-
 	if btn_nuevo and not btn_nuevo.pressed.is_connected(_on_nuevo_pressed):
 		btn_nuevo.pressed.connect(_on_nuevo_pressed)
-		
 	if btn_editar and not btn_editar.pressed.is_connected(_on_editar_pressed):
 		btn_editar.pressed.connect(_on_editar_pressed)
-
+	if btn_eliminar and not btn_eliminar.pressed.is_connected(_on_eliminar_pressed):
+		btn_eliminar.pressed.connect(_on_eliminar_pressed)
 	if btn_donar and not btn_donar.pressed.is_connected(_on_donar_pressed):
 		btn_donar.pressed.connect(_on_donar_pressed)
-
-	# --- NUEVO: Conectar la señal de doble clic de la lista ---
 	if lista_partituras and not lista_partituras.item_activated.is_connected(_on_item_doble_click):
 		lista_partituras.item_activated.connect(_on_item_doble_click)
-		
-	# 3. Llenamos la lista al cargar el plugin
+
+	# Llenamos la lista al cargar el plugin
 	actualizar_lista()
 
 func actualizar_lista() -> void:
@@ -86,7 +79,6 @@ func actualizar_lista() -> void:
 			nombre_archivo = dir.get_next()
 
 # --- FUNCIONES DE PREVISUALIZACIÓN Y HERRAMIENTAS ---
-
 func _on_play_pressed() -> void:
 	var items_seleccionados = lista_partituras.get_selected_items()
 	
@@ -105,7 +97,7 @@ func _on_play_pressed() -> void:
 		
 	print("🎵 Horneando previsualización para: ", recurso.get("track_id"), "...")
 	
-	# 1. Parseamos el texto usando nuestro motor temporal
+	# 1. Parseamos el texto usando el motor temporal
 	var data_parseada = motor_temporal._parse_furnace_text(partitura_val)
 	
 	# 2. Creamos un diccionario falso que imita lo que pide la función generadora
@@ -121,7 +113,7 @@ func _on_play_pressed() -> void:
 	# 3. ¡Magia! Horneamos el texto directamente a un archivo de audio WAV en RAM
 	var stream_wav = motor_temporal._hornear_matematica_a_stream_wav(config_falsa)
 	
-	# 4. Se lo pasamos a nuestro reproductor del panel y le damos play
+	# 4. Se lo pasamos al reproductor del panel y le damos play
 	reproductor_preview.stream = stream_wav
 	reproductor_preview.play()
 
@@ -136,7 +128,7 @@ func _on_editar_catalogo_pressed() -> void:
 	if FileAccess.file_exists(ruta_script):
 		var recurso = load(ruta_script)
 		
-		# Usamos la referencia legítima que nos pasó nuestro plugin
+		# Usamos la referencia legítima que nos pasó el plugin
 		if editor_plugin_ref:
 			var interfaz = editor_plugin_ref.get_editor_interface()
 			interfaz.edit_resource(recurso)
@@ -158,7 +150,7 @@ func _on_editar_pressed() -> void:
 	var indice = items_seleccionados[0]
 	_on_item_doble_click(indice) # Reutilizamos la lógica que ya teníamos en el doble clic
 
-# --- NUEVA FUNCIÓN PARA ABRIR CON DOBLE CLIC ---
+# --- FUNCIÓN PARA ABRIR CON DOBLE CLIC ---
 func _on_item_doble_click(index: int) -> void:
 	var ruta_archivo = lista_partituras.get_item_metadata(index)
 	
@@ -182,6 +174,7 @@ func _on_nuevo_pressed() -> void:
 	
 	var input = LineEdit.new()
 	input.placeholder_text = "nombre_del_track"
+	input.text = "8bits_"
 	dialog.add_child(input)
 	
 	# Usamos bind para pasar los nodos al método de confirmación
@@ -190,7 +183,7 @@ func _on_nuevo_pressed() -> void:
 	
 	add_child(dialog)
 	dialog.popup_centered(Vector2(350, 120))
-	input.grab_focus() # Pone el cursor directamente en la caja de texto
+	#input.grab_focus() # Pone el cursor directamente en la caja de texto
 
 func _on_dialog_nuevo_confirmado(input_node: LineEdit, dialog_node: ConfirmationDialog) -> void:
 	var nombre = input_node.text.strip_edges()
@@ -232,8 +225,39 @@ func _crear_nuevo_recurso(nombre: String) -> void:
 	else:
 		push_error("❌ Error interno al guardar la partitura en el disco.")
 
+func _on_eliminar_pressed() -> void:
+	var items_seleccionados = lista_partituras.get_selected_items()
+	
+	if items_seleccionados.size() == 0:
+		print("⚠️ Selecciona un track para eliminar.")
+		return
+		
+	var indice = items_seleccionados[0]
+	var ruta_archivo = lista_partituras.get_item_metadata(indice)
+	
+	# Crear ventana de confirmación (siempre es bueno prevenir errores)
+	var confirm_dialog = ConfirmationDialog.new()
+	confirm_dialog.title = "Confirmar eliminación"
+	confirm_dialog.dialog_text = "¿Estás seguro de eliminar el archivo: " + ruta_archivo.get_file() + "?"
+	
+	confirm_dialog.confirmed.connect(_ejecutar_eliminacion.bind(ruta_archivo, confirm_dialog))
+	confirm_dialog.canceled.connect(confirm_dialog.queue_free)
+	
+	add_child(confirm_dialog)
+	confirm_dialog.popup_centered()
 
-# --- APARTADO: EDICIÓN Y CREACIÓN ---
+func _ejecutar_eliminacion(ruta: String, dialog: ConfirmationDialog) -> void:
+	var dir = DirAccess.open(ruta.get_base_dir())
+	if dir:
+		var err = dir.remove(ruta.get_file())
+		if err == OK:
+			print("🗑️ Archivo eliminado: ", ruta)
+			actualizar_lista()
+		else:
+			push_error("❌ Error al eliminar el archivo.")
+	dialog.queue_free()
+
+# --- APARTADO: DONACION ---
 func _on_donar_pressed() -> void:
 	OS.shell_open(urldonacion)
 

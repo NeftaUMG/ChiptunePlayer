@@ -23,9 +23,7 @@ var track_id: String = ""
 ## Tipo de pista para el motor de audio
 @export var tipo_pista: ChiptunePlayer.TrackType = ChiptunePlayer.TrackType.SFX
 
-# --- MAGIA DEL INSPECTOR ---
 # Esta función es llamada por Godot cada vez que haces clic en el archivo .tres
-# --- MAGIA DEL INSPECTOR ---
 func _get_property_list() -> Array[Dictionary]:
 	var properties: Array[Dictionary] = []
 	var opciones_dropdown = "Escribe_ID_Manual" 

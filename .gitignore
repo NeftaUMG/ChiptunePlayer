@@ -2,6 +2,10 @@
 .godot/
 .nomedia
 
+# Ignorar otros plugins que no sean el tuyo
+addons/*
+!addons/Reproductor8Bits/
+
 # Godot-specific ignores
 .import/
 export.cfg
