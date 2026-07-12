@@ -85,19 +85,29 @@ func _auto_cargar_catalogo() -> void:
 	
 	var dir = DirAccess.open(ruta_partituras)
 	if dir:
+		print("✅ Directorio abierto: ", ruta_partituras)
+	else:
+		print("❌ ERROR CRÍTICO: No se pudo acceder a: ", ruta_partituras)
+	if dir:
 		dir.list_dir_begin()
 		var nombre_archivo = dir.get_next()
 		
 		while nombre_archivo != "":
+			print("DEBUG: Archivo encontrado en carpeta: ", nombre_archivo)
 			# Ignoramos carpetas y aseguramos que sean archivos .tres
-			if not dir.current_is_dir() and nombre_archivo.ends_with(".tres"):
-				var ruta_completa = ruta_partituras + nombre_archivo
-				var score = load(ruta_completa)
-				
-				# Registramos el recurso en la memoria del ChiptunePlayer
-				if score:
-					register_score(score)
-					print("🎵 Track cargado en runtime: ", nombre_archivo)
+			if not dir.current_is_dir():
+				if nombre_archivo.ends_with(".tres") or nombre_archivo.ends_with(".tres.remap"):
+					# Limpiamos el nombre para obtener la ruta real sin el .remap
+					var ruta_real = ruta_partituras + nombre_archivo.replace(".remap", "")
+					#var ruta_completa = ruta_partituras + nombre_archivo
+					var ruta_completa =  ruta_real
+					var score = load(ruta_completa)
+					#var score = ResourceLoader.load(ruta_completa, "Resource", ResourceLoader.CACHE_MODE_REPLACE)
+					
+					# Registramos el recurso en la memoria del ChiptunePlayer
+					if score:
+						register_score(score)
+						print("🎵 Track cargado en runtime: ", nombre_archivo)
 					
 			nombre_archivo = dir.get_next()
 			
