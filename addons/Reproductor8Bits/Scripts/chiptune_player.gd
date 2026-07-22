@@ -137,7 +137,9 @@ func register_sound(
 		return
 
 	# 1. Obtenemos el hash MD5 del texto de esta partitura
-	var md5_hash = raw_text.md5_text()
+	# Hacemos que el MD5 dependa tanto del texto como de los ajustes de velocidad y ticks
+	var raw_signature = raw_text + str(ticks) + str(fps) + str(octave)
+	var md5_hash = raw_signature.md5_text()
 
 	# 2. Parseamos el texto directamente
 	var data = _parse_furnace_text(raw_text)
@@ -407,7 +409,7 @@ func play_sound_realtime(track_id: String) -> void:
 	is_current_track_looping = config["loop"]
 	ticks_per_row = config["ticks"]
 	base_fps = config["fps"]
-	octave_offset = config["octave"]
+	time_per_step = float(ticks_per_row) / base_fps
 
 	var decays = config["decays"]
 	pulse1.decay_speed = decays[0]
