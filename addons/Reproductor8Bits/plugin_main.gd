@@ -22,8 +22,17 @@ func _enter_tree() -> void:
 	# <-- INYECTAMOS LA REFERENCIA AQUÍ DE FORMA SEGURA -->
 	panel_instancia.set("editor_plugin_ref", self)
 	
-	add_control_to_bottom_panel(panel_instancia, "Chiptune Manager")
-	print("✅ Plugin Reproductor 8-Bits (v1.0) cargado con Autoload y Panel.")
+	#Forma inicial de desplegar el control en la parte inferior del editor
+	#add_control_to_bottom_panel(panel_instancia, "Chiptune Manager")
+	
+	
+	# Agregamos el panel al área principal del editor
+	get_editor_interface().get_editor_main_screen().add_child(panel_instancia)
+
+	# Inicialmente oculto
+	panel_instancia.visible = false
+
+	print("✅ Plugin Reproductor 8-Bits (v2.0) cargado con Autoload y Panel.")
 
 
 func _exit_tree() -> void:
@@ -33,10 +42,34 @@ func _exit_tree() -> void:
 	
 	remove_autoload_singleton("ChiptuneCore")
 	
-	if panel_instancia:
-		remove_control_from_bottom_panel(panel_instancia)
+	if is_instance_valid(panel_instancia):
 		panel_instancia.queue_free()
+		panel_instancia = null
+		
+		'''
+	if panel_instancia:
+		#remove_control_from_bottom_panel(panel_instancia)
+		panel_instancia.queue_free()
+		'''
 
+
+func _has_main_screen() -> bool:
+	return true
+
+
+func _make_visible(visible: bool) -> void:
+	if is_instance_valid(panel_instancia):
+		panel_instancia.visible = visible
+
+
+func _get_plugin_name() -> String:
+	return "Chiptune Manager"
+
+
+func _get_plugin_icon() -> Texture2D:
+	#return preload("res://icon.svg")
+	var gui = get_editor_interface().get_base_control()
+	return gui.get_theme_icon("AudioStreamPlayer", "EditorIcons")
 
 # Formato inicial de cómo se registrba inicialmente el catálogo de tracks, ahora que se realiza de manera visual solamente queda como ejemplo de la versión 0.2 mucho antes de considerar volver Chiptune Manager como un plugin
 '''

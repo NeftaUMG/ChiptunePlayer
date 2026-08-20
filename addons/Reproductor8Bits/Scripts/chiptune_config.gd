@@ -3,6 +3,7 @@ class_name ChiptuneConfig
 extends RefCounted
 
 # Cambiar esta rutas aquí y variables fijas y se actualizará en todo el plugin.
+const MOTOR_PATH: String = "res://addons/Reproductor8Bits/Scripts/chiptune_player.gd"
 const CATALOG_PATH: String = "res://ChiptuneTracks.gd"
 const PARTITURAS_PATH: String = "res://Partituras/"
 const Donacion_PayPal: String = "https://www.paypal.com/donate/?hosted_button_id=RCPSRAX4R5EVJ"
